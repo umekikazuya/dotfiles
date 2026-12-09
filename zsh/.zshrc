@@ -11,7 +11,8 @@ path=("$HOME/.local/bin" $path)
 
 ZSH_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
 export ZENO_HOME="${XDG_CONFIG_HOME:-$HOME/.config}/zeno"
-unset ZENO_DISABLE_EXECUTE_CACHE_COMMAND ZENO_DISABLE_BUILTIN_COMPLETION
+export ZENO_DISABLE_EXECUTE_CACHE_COMMAND=1
+unset ZENO_DISABLE_BUILTIN_COMPLETION
 
 # Local environment is input to initialization, not a final configuration hook.
 if [[ -r "$ZSH_CONFIG_DIR/.zshrc.local" ]]; then

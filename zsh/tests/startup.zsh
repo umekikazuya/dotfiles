@@ -65,7 +65,7 @@ export FZF_DEFAULT_OPTS=local-style
 export FZF_DEFAULT_COMMAND=local-command
 export FZF_CTRL_R_OPTS=""
 export ZENO_HOME="$HOME/custom-zeno"
-export ZENO_DISABLE_EXECUTE_CACHE_COMMAND=1
+unset ZENO_DISABLE_EXECUTE_CACHE_COMMAND
 export ZENO_DISABLE_BUILTIN_COMPLETION=1' > "$ZDOTDIR/.zshrc.local"
 
 /bin/zsh -dlc '
@@ -87,7 +87,7 @@ for flags in -dic -dlic; do
     [[ "$(<"$ZSH_TEST_TOOL_LOG")" != *"$HOME/.local/bin/"* ]]
     [[ "$(<"$ZSH_TEST_FZF_LOG")" == "local-style||ready" ]]
     [[ "$FZF_CTRL_T_COMMAND" == local-command ]]
-    [[ "$ZSH_TEST_ZENO_STATE" == "$HOME/custom-zeno|1|1" ]]
+    [[ "$ZSH_TEST_ZENO_STATE" == "$HOME/custom-zeno|unset|1" ]]
     source "$ZDOTDIR/.zshrc" || exit 1
     unique_path=("${(@u)path}")
     (( ${#path} == ${#unique_path} ))
@@ -98,7 +98,7 @@ zf_mv "$ZDOTDIR/.zshrc.local" "$ZDOTDIR/.zshrc.local.disabled"
 /bin/zsh -dic '
   setopt errexit
   TRAPZERR() { print -u2 -- "FAIL: startup without local settings ($funcfiletrace[1])"; }
-  [[ "$ZSH_TEST_ZENO_STATE" == "$XDG_CONFIG_HOME/zeno|unset|unset" ]]
+  [[ "$ZSH_TEST_ZENO_STATE" == "$XDG_CONFIG_HOME/zeno|1|unset" ]]
   [[ "$FZF_DEFAULT_OPTS" == "--reverse --ansi --color "* ]]
   [[ "$FZF_CTRL_R_OPTS" == "--reverse --input-border "* ]]
   [[ "$FZF_CTRL_T_COMMAND" == "$FZF_DEFAULT_COMMAND" ]]
