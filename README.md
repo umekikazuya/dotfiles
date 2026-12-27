@@ -16,7 +16,6 @@ ghq get https://github.com/umekikazuya/dotfiles.git
 ```bash
 cd <リポジトリルート>
 ./scripts/bootstrap.sh
-mise i
 ```
 
 ### 3. Create local config files
