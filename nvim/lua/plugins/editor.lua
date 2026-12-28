@@ -29,6 +29,7 @@ require("mini.surround").setup({
 
 require("mini.ai").setup({
   n_lines = 500,
+  search_method = "cover",
 })
 
 local treesj_initialized = false
