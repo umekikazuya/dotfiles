@@ -77,7 +77,7 @@
       "src": "https://github.com/neovim/nvim-lspconfig.git"
     },
     "nvim-treesitter": {
-      "rev": "f4f7bbdd7ad17ceb77d648b023a3017656d3cbeb",
+      "rev": "2f870a463b134ef3150a52ebbc1021c9a1cde8f2",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter.git"
     },
     "nvim-ts-autotag": {
@@ -105,7 +105,7 @@
       "src": "https://github.com/HiPhish/rainbow-delimiters.nvim.git"
     },
     "treesj": {
-      "rev": "9f349ba62c524f065d6f43254d731ddf8319b9bf",
+      "rev": "7ab2432ad90ea6eaa2aef21d9a445b1c8f193bdf",
       "src": "https://github.com/Wansmer/treesj.git"
     },
     "trouble.nvim": {
